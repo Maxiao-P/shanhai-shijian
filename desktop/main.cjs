@@ -83,7 +83,7 @@ function buildAppMenu() {
             dialog.showMessageBox(mainWindow, {
               type: 'info',
               title: '关于山海食笺',
-              message: '山海食笺 · Windows 桌面版',
+              message: '山海食笺 · Windows 桌面版 v' + app.getVersion(),
               detail:
                 '中华家常菜与食养五卷志。食谱、字体与图片均已内置，离线可用。\n\n收藏、采买、私房菜与照片保存在本机。换机前请在设置中导出备份。',
               buttons: ['好的'],

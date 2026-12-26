@@ -48,6 +48,12 @@ if (process.isMainFrame) {
     });
   }
   contextBridge.exposeInMainWorld('shanhaiDesktop', {
+    update: action => ipcRenderer.invoke('desktop:update',action),
+    progress: callback => {
+      const listener=(_,n)=>callback(n);
+      ipcRenderer.on('desktop:progress',listener);
+      return ()=>ipcRenderer.removeListener('desktop:progress',listener);
+    },
     ready: () => ipcRenderer.invoke('desktop:ready'),
     backup: () => ipcRenderer.invoke('desktop:backup', capture()),
     restore: async () => {

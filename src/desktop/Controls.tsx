@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { Updates, type UpdateApi } from './Updates';
 
 type Outcome = {ok: boolean; message: string};
 declare global {
   interface Window {
-    shanhaiDesktop?: { ready(): Promise<void>; backup(): Promise<Outcome>; restore(): Promise<Outcome> };
+    shanhaiDesktop?: UpdateApi & { ready(): Promise<void>; backup(): Promise<Outcome>; restore(): Promise<Outcome> };
   }
 }
 export function readIntro(){
@@ -48,5 +49,6 @@ export function DesktopControls(){
       </div>
     </>}
     <p role="status">{note}</p>
+    {window.shanhaiDesktop && <Updates api={window.shanhaiDesktop} />}
   </section>
 }

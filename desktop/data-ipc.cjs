@@ -13,6 +13,8 @@ function registerDesktop({window, service}) {
       frame === win.webContents.mainFrame && new URL(frame.url).origin === service().url;
   }
 
+  require('./updates.cjs').registerUpdates({window,trusted});
+
   function report() {
     if (reported) return;
     reported = true;

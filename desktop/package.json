@@ -1,7 +1,7 @@
 {
   "name": "shanhai-shijian-desktop",
   "productName": "山海食笺",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "山海食笺 Windows 桌面版（内置本地服务与家庭数据存储）",
   "private": true,
   "author": "ShanHaiShiJian",

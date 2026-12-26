@@ -4,13 +4,19 @@
 
 一本可以离线翻阅的中式食谱。五卷共收录 **332 道菜**，从一个人的饭面到一家人的两菜一汤。
 
-[下载绿色版 · 免安装](https://github.com/Maxiao-P/shanhai-shijian/releases/download/v1.1.1/Shanhai-Shijian-1.1.1-Portable.exe)　｜　[下载安装版](https://github.com/Maxiao-P/shanhai-shijian/releases/download/v1.1.1/Shanhai-Shijian-1.1.1-Setup.exe)　｜　[开屏预览](https://github.com/Maxiao-P/shanhai-shijian/releases/download/v1.1.1/Shanhai-Shijian-1.1.1-Preview.mp4)
+[下载绿色版 · 免安装](https://github.com/Maxiao-P/shanhai-shijian/releases/download/v1.1.2/Shanhai-Shijian-1.1.2-Portable.exe)　｜　[下载安装版](https://github.com/Maxiao-P/shanhai-shijian/releases/download/v1.1.2/Shanhai-Shijian-1.1.2-Setup.exe)　｜　[开屏预览](https://github.com/Maxiao-P/shanhai-shijian/releases/download/v1.1.2/Shanhai-Shijian-1.1.2-Preview.mp4)
 
-## Windows x64 · v1.1.1
+## Windows x64 · v1.1.2
 
 - **绿色版 Portable** 适合直接试用，双击后等待解压即可。
 - **安装版 Setup** 适合日常使用，可创建桌面和开始菜单快捷方式。
-- 两版任选其一。应用未做数字签名，Windows 可能显示未知发布者。可在 [发布页](https://github.com/Maxiao-P/shanhai-shijian/releases/tag/v1.1.1) 下载 SHA256SUMS.txt 核对文件。
+- 两版任选其一。应用未做数字签名，Windows 可能显示未知发布者。可在 [发布页](https://github.com/Maxiao-P/shanhai-shijian/releases/tag/v1.1.2) 下载 SHA256SUMS.txt 核对文件。
+
+## 检查更新
+
+从 1.1.1 或更早版本升级需要手动下载一次。1.1.2 起，打开「阅读与显示 → 关于与更新」即可查看版本及更新说明。启动时默认每天最多向 GitHub 查询一次公开发布信息，可关闭。查询时不会上传菜谱、笔记或备份。断网不影响阅读。
+
+下载需本人确认。通过 SHA-256 校验后，点「打开所在文件夹」，退出当前应用再运行安装程序或替换绿色版。校验只确认文件与 GitHub 发布附件一致，不能替代发布者数字签名。
 
 ## 翻开五卷
 

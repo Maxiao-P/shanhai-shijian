@@ -22,6 +22,9 @@ async function launch(file,first){
   try{
     await p.locator('#reading').waitFor({state:'attached',timeout:15000})
     assert(await p.evaluate(()=>!!window.shanhaiDesktop))
+    const update=await p.evaluate(()=>window.shanhaiDesktop.update('info'))
+    assert.equal(update.portable,true)
+    assert.equal(update.current,require('../package.json').version)
     if(first){
       await p.locator('#shanhai-intro').waitFor({timeout:4500})
       await p.keyboard.press('Escape')

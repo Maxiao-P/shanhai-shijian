@@ -27,3 +27,15 @@
 .desktop-settings .v-actions button,.desktop-settings .v-row button{color:var(--accent);font-weight:600}
 .desktop-settings .v-actions button{border:1px solid var(--line);padding:5px 14px}
 #shanhai-intro .imprint i{font-style:normal}
+
+.sj-update{margin-top:24px;border-top:1px solid var(--line);outline:none}
+.sj-update small{display:block;line-height:1.65}
+.sj-update button{min-height:44px}
+.sj-release{padding:18px;background:color-mix(in srgb,var(--accent) 7%,transparent);border-left:3px solid var(--accent)}
+.sj-release p{white-space:pre-line;overflow-wrap:anywhere;line-height:1.7}
+.sj-release .sj-notes{max-height:24vh;overflow:auto}
+.sj-release progress{accent-color:var(--accent);width:48%}
+.sj-release .v-actions{margin-top:12px}
+.sj-new-version{position:fixed;bottom:24px;right:28px;display:flex;gap:20px;align-items:center;z-index:80;border-radius:5px;padding:8px 20px;background:var(--color-xuan);box-shadow:0 6px 32px #241b1626;border:1px solid var(--line)}
+.sj-new-version button{min-height:44px;color:inherit;font-size:15px}
+.sj-new-version button:first-child{color:var(--accent);font-weight:600}
