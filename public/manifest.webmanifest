@@ -1,0 +1,26 @@
+{
+  "name": "山海食笺 — 中华家常菜与食养四卷志",
+  "short_name": "山海食笺",
+  "description": "四卷本东方食谱志：家常菜汤、麦香面点、轻膳体态、本草食养，支持多端家庭同步与极空间 NAS 局域网离线部署。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F1E7",
+  "theme_color": "#F6F1E7",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

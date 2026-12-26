@@ -1,0 +1,316 @@
+.daily {
+  --gap: clamp(18px, 2.2vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+.daily-head,
+.party {
+  display: flex;
+  align-items: center;
+}
+.daily-head {
+  justify-content: space-between;
+  gap: 12px var(--gap);
+  margin-bottom: 22px;
+}
+.daily-head h2 {
+  margin-bottom: 0;
+}
+.daily-head > div:first-child {
+  flex: 1;
+}
+.daily .daily-change {
+  color: var(--accent);
+  gap: 9px;
+  min-width: max-content;
+  font-size: max(0.91em, 15px);
+}
+.party {
+  gap: clamp(6px, 1vw, 18px);
+  margin-right: 1vw;
+}
+.party button {
+  min-width: 50px;
+}
+.daily-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  margin: 0 0 18px;
+}
+.daily-days button {
+  position: relative;
+  font-size: max(0.94em, 15px);
+  min-height: 48px;
+}
+.daily :is(.daily-days, .party) button[aria-pressed='true'] {
+  box-shadow: none;
+  position: relative;
+}
+.daily button[aria-pressed='true']:after {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: currentColor;
+  width: 2em;
+  content: '';
+}
+.daily-grid,
+.table-for {
+  display: grid;
+  gap: var(--gap);
+  align-items: start;
+}
+.daily-grid.fitness {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.daily-grid.wellness {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.daily-grid h3 {
+  font-size: 1.06em;
+  letter-spacing: 0.09em;
+  margin: 3px 0 14px;
+  color: var(--accent);
+}
+.daily button.daily-dish {
+  display: block;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+}
+.daily-dish img {
+  width: 100%;
+  aspect-ratio: 1.42;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--color-xuan-warm);
+}
+.daily-dish b {
+  display: block;
+  font: 700 clamp(1.08em, 1.5vw, 1.42em)/1.45 var(--font-serif-cn);
+  margin: 12px 0 4px;
+}
+.daily .daily-dish small {
+  font-size: max(0.83em, 14px);
+  letter-spacing: 0.025em;
+}
+.daily button.compact {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 6%;
+  align-items: center;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.daily-dish.compact img {
+  aspect-ratio: 1.4;
+}
+.compact b {
+  font-size: 1.04em;
+  margin-top: 0;
+}
+.table-for {
+  grid-template-columns: 1.32fr 1fr;
+  gap: 4%;
+}
+.table-for > .daily-dish img {
+  aspect-ratio: 1.84;
+}
+.table-for > .daily-dish b {
+  font-size: clamp(1.3em, 2.1vw, 2em);
+}
+.table-rest {
+  align-self: stretch;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.daily .table-rest .compact {
+  grid-template-columns: 44% 1fr;
+  margin: 0;
+  padding: 12px 0;
+}
+.table-rest .compact:first-child {
+  border: 0;
+  padding-top: 0;
+}
+.table-rest .compact b {
+  font-size: clamp(1.13em, 1.6vw, 1.45em);
+}
+.daily .size-4 .compact {
+  grid-template-columns: 32% 1fr;
+}
+.daily .size-2 .compact {
+  display: block;
+  border: 0;
+  padding: 0;
+}
+.size-2 .compact b {
+  margin-top: 12px;
+}
+.size-2 .compact img {
+  aspect-ratio: 1.395;
+}
+.size-1 {
+  display: block;
+}
+.daily .size-1 .daily-dish {
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  gap: 5%;
+}
+.daily .missing {
+  font-size: 0.9em;
+}
+@media (max-width: 950px) {
+  .daily-grid.fitness {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .daily .size-4 .compact {
+    padding: 4px 0;
+  }
+}
+@media (max-width: 700px) {
+  .daily {
+    --gap: 14px;
+  }
+  .daily-head {
+    margin-bottom: 16px;
+  }
+  .home-head {
+    flex-wrap: wrap;
+  }
+  .home-head .party {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    margin: 0;
+    border-block: 1px solid var(--line);
+  }
+  .daily-head h2 {
+    font-size: clamp(21px, 6.3vw, 29px);
+    letter-spacing: 0.01em;
+  }
+  .daily-days button {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+  .daily-head .daily-change {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .daily-grid {
+    row-gap: 20px;
+  }
+  .daily-grid h3 {
+    font-size: 1em;
+    margin: 0 0 8px;
+  }
+  .daily .daily-dish b,
+  .table-rest .compact b {
+    font-size: 1em;
+    line-height: 1.4;
+    margin: 7px 0 2px;
+  }
+  .daily .daily-dish small {
+    font-size: max(0.79em, 14px);
+  }
+  .daily .size-1 .daily-dish,
+  .table-for {
+    display: block;
+  }
+  .table-for > .daily-dish img {
+    aspect-ratio: 1.63;
+  }
+  .table-for > .daily-dish b {
+    font-size: 1.25em;
+  }
+  .table-rest {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .daily .size-3 .compact {
+    display: block;
+    border: 0;
+    padding: 0;
+    align-self: start;
+  }
+  .size-2 .table-rest,
+  .size-4 .table-rest {
+    display: block;
+  }
+  .daily :is(.size-2, .size-4) .compact {
+    display: grid;
+    grid-template-columns: 31% 1fr;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  .daily-grid.wellness {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wellness article:first-child {
+    grid-column: 1/-1;
+  }
+  .daily .wellness article:first-child button {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 14px;
+  }
+  .daily-grid .compact {
+    grid-template-columns: 30% 1fr;
+    gap: 8px;
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+  .daily-grid .compact img {
+    aspect-ratio: 1;
+  }
+  .daily-grid .compact b {
+    font-size: 0.93em;
+    margin: 0;
+  }
+}
+@media (max-width: 380px) {
+  .daily-head h2 {
+    font-size: 20px;
+  }
+  .daily-grid .compact small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daily-grid,
+  .table-for .daily-dish {
+    animation: day-in 0.18s ease-out;
+  }
+}
+@keyframes day-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  #wy-week .daily-head {
+    gap: 4px;
+  }
+  #wy-week .daily-head h2 {
+    font-size: 19px;
+  }
+  #wy-week .daily-change {
+    font-size: 14px;
+  }
+}
+@media (max-width: 450px) {
+  html[data-size='22'] #wy-week .daily-grid {
+    grid-template-columns: 1fr;
+  }
+  html[data-size='22'] #wy-week article .daily-dish {
+    display: grid;
+    grid-template-columns: 37% 1fr;
+    gap: 12px;
+  }
+}

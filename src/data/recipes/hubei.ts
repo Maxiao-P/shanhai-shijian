@@ -1,0 +1,566 @@
+import type { Recipe } from '../../types/recipe';
+
+export const HUBEI_RECIPES: Recipe[] = [
+  {
+    id: 'hb-suanla-ouding',
+    name: '酸辣脆藕丁',
+    pinyin: 'suan la cui ou ding',
+    cuisineId: 'hubei',
+    category: 'dish',
+    mealRole: 'veg',
+    subTag: '爽脆快菜',
+    image: '/images/dishes/hb-suanla-ouding.webp',
+    summary: '九孔脆藕切丁快炒，酸辣脆爽、咯吱作响，十分钟就能端上桌的湖北经典开胃小炒。',
+    prepTime: 8,
+    cookTime: 5,
+    servings: 2,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 4, spicy: 3, numbing: 0, savory: 4, sweet: 2, sour: 4 },
+    keyIngredients: ['lotus_root', 'green_pepper', 'dried_chili', 'garlic', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [{ name: '脆莲藕', amount: 350, unit: '克', note: '切 1.2 厘米小丁' }],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '青椒', amount: 1, unit: '个', note: '切小丁' },
+          { name: '大蒜', amount: 4, unit: '瓣', note: '切末' },
+          { name: '干辣椒', amount: 2, unit: '个', note: '剪小段' },
+          { name: '小葱', amount: 1, unit: '根', note: '切葱花' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '香醋或白醋', amount: 2, unit: '勺' },
+          { name: '生抽', amount: 1.5, unit: '勺' },
+          { name: '白糖', amount: 4, unit: '克' },
+          { name: '盐', amount: 2, unit: '克' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '藕丁切好泡醋水',
+        instruction: '莲藕削皮切均匀小丁，立刻浸入滴有几滴白醋的清水中防发黑，并洗掉多余淀粉。',
+        durationSeconds: 180,
+      },
+      {
+        title: '快速焯水',
+        instruction: '沸水中下藕丁焯烫 45 秒迅速捞出过凉沥干，这样炒出来雪白爽脆。',
+        durationSeconds: 45,
+      },
+      {
+        title: '呛香蒜椒',
+        instruction: '热锅倒油下干辣椒段与一半蒜末小火煸香。',
+        durationSeconds: 30,
+      },
+      {
+        title: '旺火快炒调味',
+        instruction: '转大火下藕丁和青椒丁快炒 1 分钟，调入生抽、盐与白糖翻匀。',
+        durationSeconds: 60,
+      },
+      {
+        title: '烹醋出锅',
+        instruction: '沿锅边淋入 2 勺醋激香，撒葱花与剩余蒜末兜两下立刻出锅。',
+      },
+    ],
+    chefTips: ['挑表皮偏白、孔多且笔直的脆藕来炒，炖汤则选粉藕，口感截然不同。'],
+    imagePrompt: 'Hubei sour and spicy stir-fried diced lotus root (酸辣脆藕丁), crisp glistening ivory-white lotus root cubes tossed with vibrant green bell pepper dice, bright red dried chili rings and fresh scallion flecks in a light glossy vinegar-soy glaze, pale celadon porcelain plate, aged wood table, linen napkin, soft daylight, no text',
+  },
+  {
+    id: 'hb-fenzheng-paigu',
+    name: '湖北粉蒸排骨',
+    pinyin: 'hu bei fen zheng pai gu',
+    cuisineId: 'hubei',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '米香软糯',
+    image: '/images/dishes/hb-fenzheng-paigu.webp',
+    summary: '排骨裹满咸鲜蒸肉米粉，铺在粉糯甜香的红薯或土豆上蒸至脱骨，免油烟零失败。',
+    prepTime: 35,
+    cookTime: 45,
+    servings: 3,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 5, spicy: 1, numbing: 0, savory: 4, sweet: 2, sour: 0 },
+    keyIngredients: ['pork_ribs', 'potato', 'ginger', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '猪小排', amount: 450, unit: '克', note: '剁 3 厘米段' },
+          { name: '土豆或红薯', amount: 250, unit: '克', note: '切滚刀块垫底' },
+          { name: '五香蒸肉米粉', amount: 90, unit: '克' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '生姜', amount: 12, unit: '克', note: '切末' },
+          { name: '小葱', amount: 2, unit: '根', note: '切葱花' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '生抽', amount: 2, unit: '勺' },
+          { name: '蚝油', amount: 1, unit: '勺' },
+          { name: '料酒', amount: 1, unit: '勺' },
+          { name: '郫县豆瓣酱', amount: 0.5, unit: '勺', note: '可选增色；湖北地道做法多加腐乳汁或甜面酱' },
+          { name: '食用油', amount: 1, unit: '勺', note: '拌粉锁润' },
+          { name: '清水', amount: 4.5, unit: '勺', note: '约 60–75 毫升，润米粉用' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '排骨泡出血水',
+        instruction: '排骨浸泡 15 分钟换水洗净，彻底沥干水分备用。',
+        durationSeconds: 900,
+      },
+      {
+        title: '调味腌排骨',
+        instruction: '排骨加姜末、生抽、蚝油、料酒与半勺豆瓣酱（或腐乳汁/甜面酱）拌匀腌 15 分钟。',
+        durationSeconds: 900,
+      },
+      {
+        title: '裹粉润湿',
+        instruction: '分次倒入蒸肉米粉使每块排骨均匀裹满，再洒入 4–5 勺清水（约 60–75 毫升）与 1 勺食用油拌匀避免蒸干。',
+        tip: '蒸前米粉一定要微微湿润带油光，出锅才会软糯不噎嗓子。',
+      },
+      {
+        title: '铺垫底土豆',
+        instruction: '深盘底部铺满切块的土豆（或红薯），再把裹好米粉的排骨平铺在上方。',
+      },
+      {
+        title: '上汽足时蒸透',
+        instruction: '蒸锅烧沸后大火上汽蒸 45 分钟（或高压锅上汽蒸 22 分钟），至排骨一抿脱骨。',
+        durationSeconds: 2700,
+      },
+      {
+        title: '撒葱上桌',
+        instruction: '出锅撒一把翠绿葱花，连盘端上桌趁热享用。',
+      },
+    ],
+    chefTips: ['垫底的土豆或红薯吸透排骨油汁，软糯鲜香往往比排骨更早被抢光。', '正宗湖北粉蒸排骨常用腐乳汁或甜面酱调底味，香气醇厚温润。'],
+    imagePrompt: 'Authentic Hubei steamed pork ribs coated in spiced rice flour (湖北粉蒸排骨), tender falling-off-the-bone ribs coated in golden-amber moist toasted rice meal resting over soft sweet potato chunks, topped with delicate fresh green scallion rings in a rustic celadon porcelain steaming bowl, subtle steam, wood table, linen mat, natural side light, no text',
+  },
+  {
+    id: 'hb-zhenzhu-wanzi',
+    name: '荆楚珍珠丸子',
+    pinyin: 'jing chu zhen zhu wan zi',
+    cuisineId: 'hubei',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '软糯晶莹',
+    image: '/images/dishes/hb-zhenzhu-wanzi.webp',
+    summary: '晶莹糯米裹住鲜嫩莲藕肉丸，上锅一蒸颗颗圆润如珠，清爽不腻、孩子一口气能吃好几个。',
+    prepTime: 20,
+    cookTime: 25,
+    servings: 3,
+    difficulty: '家常经典',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 3, sweet: 2, sour: 0 },
+    keyIngredients: ['ground_pork', 'lotus_root', 'rice', 'ginger', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '猪肉末', amount: 300, unit: '克', note: '三肥七瘦' },
+          { name: '糯米', amount: 120, unit: '克', note: '提前浸泡 3–4 小时' },
+          { name: '莲藕', amount: 100, unit: '克', note: '剁碎丁增脆爽' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '生姜', amount: 10, unit: '克', note: '切末' },
+          { name: '小葱', amount: 2, unit: '根', note: '葱白切末拌馅，葱绿切花点缀' },
+          { name: '胡萝卜片', amount: 12, unit: '片', note: '垫底防粘' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '生抽', amount: 1.5, unit: '勺' },
+          { name: '蚝油', amount: 1, unit: '勺' },
+          { name: '料酒', amount: 1, unit: '勺' },
+          { name: '白胡椒粉', amount: 0.5, unit: '克' },
+          { name: '盐', amount: 2, unit: '克' },
+          { name: '淀粉', amount: 1, unit: '勺' },
+          { name: '蛋清', amount: 0.5, unit: '个' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '糯米泡透沥干',
+        instruction: '糯米淘洗干净提前浸泡 3–4 小时至一捏即碎，捞出铺开沥干表面水分。',
+      },
+      {
+        title: '调拌脆藕肉馅',
+        instruction: '肉末中加入剁碎的莲藕丁、葱白末、姜末、生抽、蚝油、料酒 1 勺、白胡椒粉 0.5 克、盐、淀粉与蛋清，顺一方向搅打上劲。',
+        durationSeconds: 180,
+      },
+      {
+        title: '搓丸滚米',
+        instruction: '取核桃大小肉馅搓成圆球，放入沥干的糯米中轻轻滚动，用手轻压让糯米牢牢贴附。',
+      },
+      {
+        title: '胡萝卜片垫底',
+        instruction: '盘底刷少许油或铺薄胡萝卜片，隔开距离码放糯米丸子防止粘连。',
+      },
+      {
+        title: '大火蒸透',
+        instruction: '蒸锅水沸后大火蒸 22–25 分钟，至糯米颗颗晶莹剔透开花即可出锅，撒上预留的葱绿葱花。',
+        durationSeconds: 1380,
+      },
+    ],
+    chefTips: ['莲藕碎让肉丸久蒸不柴且带微微脆感，用荸荠丁代替同样出色。'],
+    imagePrompt: 'Traditional Hubei pearl meatballs (荆楚珍珠丸子), round delicate steamed pork meatballs fully encrusted in glistening translucent white glutinous rice grains like pearls, resting on thin orange carrot slices inside a pale celadon steaming plate, delicate green scallion specks, gentle wisps of steam, aged wood table, linen napkin, soft daylight, no text',
+  },
+  {
+    id: 'hb-hongshao-wuchangyu',
+    name: '家常红烧武昌鱼',
+    pinyin: 'jia chang hong shao wu chang yu',
+    cuisineId: 'hubei',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '江河鲜美',
+    image: '/images/dishes/hb-hongshao-wuchangyu.webp',
+    summary: '煎得金黄不破皮的武昌鱼焖入葱姜蒜红烧汁中，鱼肉细嫩入味，汤汁浓醇拌饭绝配。',
+    prepTime: 12,
+    cookTime: 18,
+    servings: 3,
+    difficulty: '家常经典',
+    flavorProfile: { umami: 5, spicy: 1, numbing: 0, savory: 4, sweet: 2, sour: 0 },
+    keyIngredients: ['wuchang_fish', 'ginger', 'garlic', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [{ name: '武昌鱼（团头鲂）', amount: 1, unit: '条', note: '约 600 克，洗净改花刀' }],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '生姜', amount: 5, unit: '片' },
+          { name: '大蒜', amount: 5, unit: '瓣', note: '整瓣拍松' },
+          { name: '小葱', amount: 3, unit: '根', note: '葱白葱绿分开' },
+          { name: '干辣椒', amount: 2, unit: '个', note: '可选' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '生抽', amount: 2, unit: '勺' },
+          { name: '老抽', amount: 0.5, unit: '勺' },
+          { name: '蚝油', amount: 1, unit: '勺' },
+          { name: '料酒', amount: 1.5, unit: '勺' },
+          { name: '白糖', amount: 4, unit: '克' },
+          { name: '盐', amount: 2, unit: '克' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '去膜改刀擦干',
+        instruction: '鱼腹内黑膜务必撕净，鱼身两侧斜划花刀，用厨房纸彻底擦干表面水分防溅油粘锅。',
+      },
+      {
+        title: '双面煎至金黄',
+        instruction: '锅充分烧热倒油润锅并撒极少许盐，轻轻滑入武昌鱼，定型前不要晃动，中小火煎至两面金黄。',
+        durationSeconds: 300,
+        tip: '煎鱼定型再翻面，鱼皮完整不破。',
+      },
+      {
+        title: '爆香姜蒜葱白',
+        instruction: '将鱼推至一侧，下姜片、蒜瓣、葱白与干辣椒炒出香味，沿锅边淋入料酒去腥。',
+        durationSeconds: 60,
+      },
+      {
+        title: '加水红烧焖透',
+        instruction: '倒入没过鱼身一半的开水，加生抽、老抽、蚝油、白糖与盐，加盖中小火焖 10 分钟。',
+        durationSeconds: 600,
+      },
+      {
+        title: '收汁装盘',
+        instruction: '期间用勺不断将鲜浓汁水浇在鱼身上，开盖大火略收浓，撒葱绿段即可出锅。',
+        durationSeconds: 60,
+      },
+    ],
+    chefTips: ['家里没有武昌鱼时，用鲫鱼、草鱼段或鲤鱼按同法红烧也一样鲜嫩。'],
+    imagePrompt: 'Traditional Hubei red-braised Wuchang bream fish (家常红烧武昌鱼), whole scored golden-brown braised fish glistening in rich savory dark amber sauce with whole braised garlic cloves, ginger slices and scattered emerald green scallion rings, served on an elongated pale celadon porcelain fish platter, subtle steam, aged wood table, beige linen mat, natural window light, no text',
+  },
+  {
+    id: 'hb-youmen-daxia',
+    name: '家常蒜蓉油焖大虾',
+    pinyin: 'suan rong you men da xia',
+    cuisineId: 'hubei',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '红亮鲜甜',
+    image: '/images/dishes/hb-youmen-daxia.webp',
+    summary: '红亮鲜甜的大虾裹满浓郁虾油蒜汁，肉质紧实Q弹，连虾壳都忍不住吮干净。',
+    prepTime: 10,
+    cookTime: 8,
+    servings: 2,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 5, spicy: 1, numbing: 0, savory: 4, sweet: 3, sour: 1 },
+    keyIngredients: ['shrimp', 'garlic', 'ginger', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [{ name: '鲜活大虾或基围虾', amount: 400, unit: '克', note: '剪须开背去虾线' }],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '大蒜', amount: 6, unit: '瓣', note: '切末' },
+          { name: '生姜', amount: 10, unit: '克', note: '切丝' },
+          { name: '小葱', amount: 2, unit: '根', note: '切葱段' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '生抽', amount: 1.5, unit: '勺' },
+          { name: '蚝油', amount: 1, unit: '勺' },
+          { name: '白糖', amount: 6, unit: '克' },
+          { name: '料酒', amount: 1.5, unit: '勺' },
+          { name: '香醋', amount: 0.5, unit: '勺' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '虾背开刀擦干',
+        instruction: '大虾剪掉虾须与虾枪，背部划开一刀挑净虾线，沥干并用厨房纸略压吸水。',
+      },
+      {
+        title: '煎出红亮虾油',
+        instruction: '热锅倒油稍多一点，下大虾中小火煎至两面变红，用锅铲轻压虾头挤出香醇虾油。',
+        durationSeconds: 180,
+        tip: '压出金红虾油是油焖大虾鲜掉眉毛的关键。',
+      },
+      {
+        title: '爆香蒜蓉姜丝',
+        instruction: '倒入蒜末和姜丝小火翻炒出浓香，沿锅边烹入料酒激香。',
+        durationSeconds: 45,
+      },
+      {
+        title: '加汁焖入味',
+        instruction: '调入生抽、蚝油、白糖与 60 毫升清水，盖盖焖煮 2 分钟至大虾开背入味。',
+        durationSeconds: 120,
+      },
+      {
+        title: '收汁点醋出锅',
+        instruction: '开盖大火收至浓稠亮油紧紧裹住虾身，滴半勺香醋提鲜，撒葱段出锅。',
+        durationSeconds: 45,
+      },
+    ],
+    chefTips: ['虾肉极易熟，全程焖煮不超过 3 分钟，才能保有弹牙清甜口感。', '这道为家常蒜蓉鲜甜做法，不同于湖北潜江重油香辣香料焖制的油焖小龙虾。'],
+    imagePrompt: 'Glossy Chinese garlic oil-braised large prawns (蒜蓉油焖大虾), vibrant coral-red butterflied prawns richly coated in caramelized golden garlic sauce and savory shrimp oil shimmer, garnished with fresh emerald scallion segments, served in a shallow off-white stoneware dish, aged wooden table, raw linen napkin, natural side daylight, no text',
+  },
+  {
+    id: 'hb-larou-suantai',
+    name: '腊肉炒蒜薹',
+    pinyin: 'la rou chao suan tai',
+    cuisineId: 'hubei',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '春日常菜',
+    image: '/images/dishes/hb-larou-suantai.webp',
+    summary: '翠绿爽脆的蒜薹吸饱腊肉油脂的醇厚咸香，简单三步快炒，家常下饭又耐看。',
+    prepTime: 8,
+    cookTime: 18,
+    servings: 2,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 4, spicy: 1, numbing: 0, savory: 5, sweet: 2, sour: 0 },
+    keyIngredients: ['cured_pork', 'garlic_chive', 'dried_chili', 'ginger'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '腊肉', amount: 180, unit: '克', note: '煮洗后切薄片' },
+          { name: '鲜嫩蒜薹', amount: 280, unit: '克', note: '折段' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '干辣椒', amount: 2, unit: '个', note: '剪段' },
+          { name: '生姜', amount: 6, unit: '克', note: '切丝' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '生抽', amount: 1, unit: '勺' },
+          { name: '盐', amount: 1, unit: '克', note: '炒蒜薹用' },
+          { name: '清水', amount: 2, unit: '勺', note: '炝锅防干' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '煮软腊肉切蒜薹',
+        instruction: '腊肉洗净冷水煮 12–15 分钟晾凉切薄片；蒜薹掐去老尖老尾，切成约 4 厘米段。',
+        durationSeconds: 840,
+      },
+      {
+        title: '小火煸出腊油',
+        instruction: '热锅少量油下腊肉片小火煸炒至肥肉透明卷曲，下姜丝与干辣椒段出香。',
+        durationSeconds: 150,
+      },
+      {
+        title: '快炒蒜薹',
+        instruction: '转大火倒入蒜薹段与 1 克盐翻炒约 1 分半钟，若锅干可沿锅边淋 2 勺清水略焖 20 秒。',
+        durationSeconds: 110,
+      },
+      {
+        title: '调味出锅',
+        instruction: '淋 1 勺生抽大火翻匀至蒜薹翠绿断生且带油光即可出锅。',
+      },
+    ],
+    chefTips: ['蒜薹断生即停火，略带脆甜口感最下饭，炒黄了就老了。'],
+    imagePrompt: 'Home-style Chinese stir-fried garlic scapes with cured pork belly (腊肉炒蒜薹), crisp emerald-green cut garlic scape stems glistening with savory oil alongside translucent amber-fat smoked pork belly slices and tiny dried red chili bits, served on a handmade ivory porcelain plate, wood table, beige linen mat, natural window light, no text',
+  },
+  {
+    id: 'hb-lianou-paigu-tang',
+    name: '湖北莲藕排骨煨汤',
+    pinyin: 'hu bei lian ou pai gu wei tang',
+    cuisineId: 'hubei',
+    category: 'soup',
+    mealRole: 'soup',
+    subTag: '粉藕名汤',
+    image: '/images/dishes/hb-lianou-paigu-tang.webp',
+    summary: '武汉人冬日乡愁的代表：洪湖粉藕与筒子排骨小火煨出粉红醇汤，藕块绵软拉丝、入口即化。',
+    prepTime: 15,
+    cookTime: 65,
+    servings: 4,
+    difficulty: '慢炖好味',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 3, sweet: 4, sour: 0 },
+    keyIngredients: ['pork_ribs', 'lotus_root', 'ginger', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '粉莲藕', amount: 500, unit: '克', note: '选七孔粉藕，滚刀块' },
+          { name: '猪排骨/筒子骨', amount: 500, unit: '克', note: '剁段' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '生姜', amount: 4, unit: '片' },
+          { name: '小葱', amount: 2, unit: '根', note: '切葱花' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '盐', amount: 5, unit: '克', note: '2 克腌藕，3 克出锅前放' },
+          { name: '白胡椒粉', amount: 2, unit: '克' },
+          { name: '料酒', amount: 1.5, unit: '勺' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '莲藕滚刀切块',
+        instruction: '七孔粉藕削皮切大滚刀块（切面越大越易出粉），加 2 克盐提前抓腌 10 分钟更易炖粉。',
+        durationSeconds: 600,
+        tip: '粉藕提前用盐拌一下，煨熟后绵软拉丝效果翻倍。',
+      },
+      {
+        title: '排骨焯水',
+        instruction: '排骨冷水下锅放 2 片姜与料酒烧沸撇沫，捞出温水冲净。',
+        durationSeconds: 300,
+      },
+      {
+        title: '炒香排骨与粉藕',
+        instruction: '砂锅少许油先下排骨和姜片炒干水汽微黄，再倒入莲藕翻炒几下，激出浓香。',
+        durationSeconds: 180,
+      },
+      {
+        title: '足水慢煨',
+        instruction: '一次性倒入足量开水（约 2 升），大火煮沸后转最小火加盖慢煨 55 分钟（高压锅 25 分钟）。',
+        durationSeconds: 3300,
+      },
+      {
+        title: '调味出锅',
+        instruction: '此时汤呈温润的淡粉琥珀色，加剩余 3 克盐与白胡椒粉拌匀，盛碗撒一把翠绿葱花。',
+      },
+    ],
+    chefTips: ['莲藕尽量买外皮发褐、粗短的七孔粉藕，用陶制砂锅/铫子慢煨最香。'],
+    imagePrompt: 'Iconic Hubei lotus root and pork rib clay pot soup (湖北莲藕排骨煨汤), rich comforting pale rosy-amber broth with velvety powdery pink lotus root chunks and fall-off-the-bone pork ribs, finished with fresh finely chopped green scallions and cracked white pepper inside a traditional dark stoneware clay pot (铫子), wisps of steam, aged wood table, linen cloth, calm daylight, no text',
+  },
+  {
+    id: 'hb-sigua-jidan-tang',
+    name: '丝瓜鸡蛋肉片汤',
+    pinyin: 'si gua ji dan rou pian tang',
+    cuisineId: 'hubei',
+    category: 'soup',
+    mealRole: 'soup',
+    subTag: '五分钟快汤',
+    image: '/images/dishes/hb-sigua-jidan-tang.webp',
+    summary: '煎蛋冲出乳白清汤，配翠绿甜丝瓜与滑嫩瘦肉片，清甜润燥，下班十分钟喝上热乎汤。',
+    prepTime: 8,
+    cookTime: 8,
+    servings: 2,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 3, sweet: 3, sour: 0 },
+    keyIngredients: ['luffa', 'egg', 'pork_loin', 'ginger', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '丝瓜', amount: 1.5, unit: '根', note: '约 250 克，切滚刀块' },
+          { name: '鸡蛋', amount: 2, unit: '个' },
+          { name: '猪里脊肉片', amount: 100, unit: '克', note: '切薄片' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '生姜', amount: 2, unit: '片', note: '切丝' },
+          { name: '小葱', amount: 1, unit: '根', note: '切葱花' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '玉米淀粉', amount: 0.5, unit: '勺', note: '腌肉片' },
+          { name: '盐', amount: 3, unit: '克' },
+          { name: '白胡椒粉', amount: 1, unit: '克' },
+          { name: '香油', amount: 0.5, unit: '勺' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '腌肉片备丝瓜',
+        instruction: '瘦肉片加少许盐和半勺淀粉抓匀；丝瓜去硬棱切滚刀块备用。',
+      },
+      {
+        title: '煎蛋冲沸水出奶汤',
+        instruction: '锅中油热磕入鸡蛋煎至两面金黄，锅铲铲成大块，立刻倒入 800 毫升滚开水大火煮 2 分钟。',
+        durationSeconds: 180,
+        tip: '用滚开水冲煎蛋，汤汁瞬间变奶白清甜。',
+      },
+      {
+        title: '下丝瓜煮软',
+        instruction: '加入姜丝与丝瓜块中大火煮 2 分钟至丝瓜翠绿变软。',
+        durationSeconds: 120,
+      },
+      {
+        title: '滑入肉片出锅',
+        instruction: '逐片滑入浆好的瘦肉片煮 1 分钟至变白熟透，加盐、白胡椒粉与香油，撒葱花即成。',
+        durationSeconds: 60,
+      },
+    ],
+    chefTips: ['先加开水再放丝瓜，既能保证汤底奶白，丝瓜又不会变黑发暗。'],
+    imagePrompt: 'Delicate Chinese luffa gourd, fried egg, and tender pork slice soup (丝瓜鸡蛋肉片汤), velvety milky-white steaming broth floating with bright jade-green soft luffa pieces, golden seared egg wedges and silky thin pork slices, garnished with fresh green scallions in a pale celadon ceramic soup bowl, ceramic spoon, wood table, linen napkin, soft daylight, no text',
+  },
+];

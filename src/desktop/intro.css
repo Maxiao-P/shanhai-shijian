@@ -1,0 +1,29 @@
+#shanhai-intro {
+  position:fixed; inset:0; width:100vw; height:100vh; margin:0; padding:0;
+  max-width:none;max-height:none; border:0; background:transparent; color:#231d16;
+  overflow:hidden; box-shadow:none; outline:none; cursor:pointer;
+}
+#shanhai-intro::backdrop{background:transparent}
+#shanhai-intro canvas{display:block;width:100%;height:100%}
+#shanhai-intro .imprint{
+ position:absolute;top:47%;left:7%;transform:translateY(-50%);white-space:nowrap;
+ font-family:var(--font-serif-cn); font-weight:700;
+ font-size:min(7.45vw,13.5vh);letter-spacing:.084em;line-height:1.4;
+ display:flex;align-items:baseline;opacity:0;
+}
+#shanhai-intro .imprint span{display:inline-block}
+#shanhai-intro .imprint b{
+ display:grid;grid-template-columns:1fr 1fr;align-self:center;
+ background:#a73c29;color:#fff0d3;font-size:.14em;line-height:1.1;font-weight:600;
+ letter-spacing:.01em;box-shadow:0 0 0 .11em #a73c29; border:.055em solid #ffdfb2;
+ border-radius:.14em;padding:.12em .16em; margin:.9em 0 0 .5em;
+}
+#shanhai-intro .skip{position:absolute;bottom:4%;right:3%;border-radius:30px;
+  padding:7px 15px;background:#fff9edb8;color:#4c463c;font:13px/1.6 var(--font-sans-cn);
+  letter-spacing:.08em;cursor:pointer}
+.desktop-settings{margin-top:22px}
+.desktop-settings p{font-size:.9em;margin:10px 0}
+.desktop-settings h3{margin:15px 0 8px}
+.desktop-settings .v-actions button,.desktop-settings .v-row button{color:var(--accent);font-weight:600}
+.desktop-settings .v-actions button{border:1px solid var(--line);padding:5px 14px}
+#shanhai-intro .imprint i{font-style:normal}

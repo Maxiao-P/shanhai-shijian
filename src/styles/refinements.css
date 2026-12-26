@@ -1,0 +1,104 @@
+.detail-toolbar button,
+.cook-header button,
+button[aria-label="关闭配料速查"] {
+  min-width: 44px;
+  min-height: 44px;
+}
+.portion-adjust {
+  position: relative;
+}
+.portion-adjust::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 50%;
+}
+.cook-header, .cook-footer { flex-shrink: 0; }
+.cook-progress, .cook-footer > button { white-space: nowrap; }
+.cook-progress { color: #d1cabf; }
+@media (max-width: 480px) {
+  .cook-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 16px;
+  }
+  .cook-header > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+  }
+  .cook-header h2 { white-space: normal; line-height: 1.4; }
+  .cook-footer > button { padding-inline: 12px; }
+}
+@media (max-width: 365px) {
+  .cook-footer > div { display: none; }
+  .cook-footer > button { flex-basis: 47%; justify-content: center; }
+  .detail-toolbar { padding-inline: 8px; }
+  .detail-toolbar > div:first-child { overflow: hidden; }
+}
+@media (max-height: 480px) {
+  .cook-header, .cook-footer { padding-block: 5px; }
+  .cook-header + div .sheet-scroll { padding-block: 12px; }
+}
+
+/* Keep a single caption in the DOM and place it first on short screens. */
+@media (max-height: 1024px), (max-width: 700px) {
+  #today-scenes { padding-top: clamp(18px, 2vw, 30px); }
+  #today-scenes .home-head { margin-bottom: 14px; }
+  #today-scenes .table-for > .daily-dish {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  #today-scenes .table-for > .daily-dish > span {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    order: -1;
+  }
+  #today-scenes .table-for > .daily-dish b { margin: 0; }
+  #today-scenes .size-1 > .daily-dish img { max-height: 48vh; }
+  #today-scenes .table-rest { border-top: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  #today-scenes .table-rest { border-top: none; }
+  #today-scenes .home-head { row-gap: 8px; }
+}
+html:not([data-theme="dark"]) .text-amber-broth { color: #855819; }
+
+
+@media (min-width: 701px) and (max-height: 1024px) {
+  #today-scenes .table-for > .daily-dish > span { align-self: flex-start; }
+  #today-scenes .table-rest { border-top: none; }
+}
+.cook-clock button { min-height: 44px; min-width: 44px; }
+@media (max-height: 700px) and (max-width: 480px) {
+  .cook-clock { flex-direction: row; margin-top: 16px; gap: 8px; }
+  .cook-clock > div:first-child, .cook-clock svg[viewBox="0 0 120 120"] { width: 100px; height: 100px; }
+  .cook-clock .font-num { font-size: 22px; }
+  .cook-clock button:first-child { padding-inline: 12px; }
+  .cook-step h3, .cook-step p { margin-top: 12px; }
+}
+@media (orientation: landscape) and (min-width: 600px) and (max-height: 480px) {
+  .cook-step:has(.cook-clock) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    column-gap: 24px;
+    max-width: 840px;
+    justify-items: center;
+  }
+  .cook-step:has(.cook-clock) > .seal-stamp { display: none; }
+  .cook-step h3 { margin: 0; font-size: 24px; }
+  .cook-step p { margin-top: 10px; }
+  .cook-clock {
+    grid-area: 1 / 2 / 4 / 3;
+    margin: 0;
+    gap: 8px;
+  }
+}
+
+.cook-step p { text-wrap: balance; }

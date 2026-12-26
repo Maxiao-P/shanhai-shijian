@@ -1,0 +1,595 @@
+import type { Recipe } from '../../types/recipe';
+
+export const GUANGDONG_RECIPES: Recipe[] = [
+  {
+    id: 'gd-baizhuo-caixin',
+    name: '白灼菜心',
+    pinyin: 'bai zhuo cai xin',
+    cuisineId: 'guangdong',
+    category: 'dish',
+    mealRole: 'veg',
+    subTag: '快手素菜',
+    image: '/images/dishes/gd-baizhuo-caixin.webp',
+    summary: '翠绿脆嫩、清甜爽口，五分钟上桌的广式餐桌常客，油润蒜香豉油是灵魂。',
+    prepTime: 5,
+    cookTime: 5,
+    servings: 2,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 3, sweet: 2, sour: 0 },
+    keyIngredients: ['choi_sum', 'garlic', 'scallion', 'ginger'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [{ name: '广东菜心', amount: 350, unit: '克', note: '选杆细带黄花的更嫩' }],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '大蒜', amount: 4, unit: '瓣', note: '切蒜末' },
+          { name: '小葱', amount: 2, unit: '根', note: '切细丝' },
+          { name: '生姜', amount: 10, unit: '克', note: '切姜丝' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '蒸鱼豉油', amount: 2, unit: '勺' },
+          { name: '食用油', amount: 2, unit: '勺' },
+          { name: '盐', amount: 2, unit: '克', note: '焯水用' },
+          { name: '白糖', amount: 2, unit: '克' },
+          { name: '温水', amount: 2, unit: '勺' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '洗净备料',
+        instruction: '菜心洗净切去老根，若菜茎较粗可对半剖开；大蒜切末，葱姜切细丝备用。',
+      },
+      {
+        title: '调白灼汁',
+        instruction: '小碗中放入蒸鱼豉油 2 勺、白糖 2 克与温水 2 勺，搅匀使白糖融化。',
+      },
+      {
+        title: '沸水烫熟',
+        instruction: '锅中烧开足量清水，加盐 2 克与半勺食用油，先下菜茎烫 20 秒，再放菜叶烫至翠绿断生。',
+        durationSeconds: 75,
+        tip: '水中加油盐能让青菜牢牢锁住碧绿色泽。',
+      },
+      {
+        title: '沥干码盘',
+        instruction: '捞出菜心控干多余水分，整齐码入浅瓷盘中，顶部铺上蒜末、葱姜丝。',
+      },
+      {
+        title: '泼油激香',
+        instruction: '另起小锅把 1.5 勺油烧至微微冒烟，趁热均匀泼在葱姜蒜丝上激出香气。',
+        durationSeconds: 30,
+      },
+      {
+        title: '淋汁上桌',
+        instruction: '沿盘边均匀淋入调好的白灼汁，不要直接冲散菜叶上的葱丝，即可上桌。',
+      },
+    ],
+    chefTips: ['白灼时间宁短勿长，杆脆叶嫩才地道。', '淋豉油前务必把菜心水分沥干，否则味道会变淡。'],
+    imagePrompt: 'Authentic Cantonese blanched choi sum (白灼菜心), glossy emerald green leafy greens neatly arranged on a pale celadon oval ceramic plate, topped with sizzling scallion shreds, ginger threads and minced garlic glistening with light soy sauce, subtle steam, 45-degree editorial food photography, aged wooden table, raw beige linen napkin, soft natural morning side light, no text',
+  },
+  {
+    id: 'gd-huadan-xiaren',
+    name: '滑蛋虾仁',
+    pinyin: 'hua dan xia ren',
+    cuisineId: 'guangdong',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '嫩滑鲜香',
+    image: '/images/dishes/gd-huadan-xiaren.webp',
+    summary: '金黄鸡蛋裹着弹牙虾仁，嫩如凝脂、奶香清鲜，老人小孩都爱吃的一道快手菜。',
+    prepTime: 10,
+    cookTime: 5,
+    servings: 2,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 3, sweet: 1, sour: 0 },
+    keyIngredients: ['shrimp', 'egg', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '鲜虾仁', amount: 180, unit: '克', note: '开背去虾线' },
+          { name: '鸡蛋', amount: 4, unit: '个' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [{ name: '小葱', amount: 2, unit: '根', note: '只取葱绿切花' }],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '盐', amount: 3, unit: '克' },
+          { name: '白胡椒粉', amount: 1, unit: '克' },
+          { name: '料酒', amount: 0.5, unit: '勺' },
+          { name: '玉米淀粉', amount: 7, unit: '克', note: '2 克腌虾仁，5 克调入蛋液' },
+          { name: '清水或牛奶', amount: 30, unit: '毫升' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '虾仁腌制',
+        instruction: '虾仁挑净虾线洗净擦干，加 1 克盐、白胡椒粉、0.5 勺料酒、2 克玉米淀粉与几滴食用油抓匀腌制 5 分钟。',
+        durationSeconds: 300,
+      },
+      {
+        title: '调制嫩滑蛋液',
+        instruction: '鸡蛋磕入碗中，加 2 克盐与少许葱花，用 30 毫升清水或牛奶将 5 克玉米淀粉调匀倒入蛋液，轻柔打匀勿打太散。',
+        tip: '保留少量蛋白纹路，炒出来色泽金黄层次更漂亮。',
+      },
+      {
+        title: '滑熟虾仁',
+        instruction: '锅中倒油烧至五成热，下虾仁中小火滑炒至七八分熟变红打卷，立刻盛出稍微晾凉。',
+        durationSeconds: 60,
+      },
+      {
+        title: '合液入锅',
+        instruction: '把温热的虾仁倒入蛋液中轻轻搅匀，让每一颗虾仁都裹满蛋浆。',
+      },
+      {
+        title: '推炒成块',
+        instruction: '锅留底油转小火，倒入蛋液静置 5 秒待底部微凝，用锅铲由外向内轻轻推炒至八分熟。',
+        durationSeconds: 45,
+        tip: '关火后用锅底余温闷熟最后两分，蛋块才会软嫩出水。',
+      },
+      {
+        title: '出锅装盘',
+        instruction: '趁蛋液尚带水润光泽时立即出锅装盘，点缀剩余葱花即成。',
+      },
+    ],
+    chefTips: ['全程小火慢推，切忌大火翻炒把蛋炒老炒碎。', '虾仁擦干再腌，成菜不腥也不易出水。'],
+    imagePrompt: 'Cantonese soft scrambled eggs with plump pink shrimp (滑蛋虾仁), velvety golden-yellow custard-like egg curds wrapping glossy translucent shrimp, garnished with delicate chopped green scallion rings, served in a pale cream handmade stoneware shallow bowl, warm wood table with beige linen, soft natural window lighting, editorial culinary photography, no text',
+  },
+  {
+    id: 'gd-chizhi-paigu',
+    name: '豉汁蒸排骨',
+    pinyin: 'chi zhi zheng pai gu',
+    cuisineId: 'guangdong',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '茶楼经典',
+    image: '/images/dishes/gd-chizhi-paigu.webp',
+    summary: '豆豉蒜香渗入软嫩排骨，不用油炸也不用守灶，一蒸到底连汤汁都能拌两碗饭。',
+    prepTime: 35,
+    cookTime: 22,
+    servings: 3,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 5, spicy: 1, numbing: 0, savory: 4, sweet: 2, sour: 0 },
+    keyIngredients: ['pork_ribs', 'garlic', 'ginger', 'dried_chili'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [{ name: '猪小排', amount: 450, unit: '克', note: '剁成 3 厘米小段' }],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '大蒜', amount: 6, unit: '瓣', note: '剁蒜末' },
+          { name: '生姜', amount: 15, unit: '克', note: '切细末' },
+          { name: '小米辣', amount: 1, unit: '根', note: '切圈点缀，不吃辣可省' },
+          { name: '香葱', amount: 1, unit: '根', note: '切葱花' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '阳江豆豉', amount: 10, unit: '克', note: '略微冲洗后压碎' },
+          { name: '生抽', amount: 1, unit: '勺' },
+          { name: '蚝油', amount: 1, unit: '勺' },
+          { name: '料酒/米酒', amount: 1, unit: '勺' },
+          { name: '白胡椒粉', amount: 0.5, unit: '克' },
+          { name: '玉米淀粉', amount: 1.5, unit: '勺' },
+          { name: '白糖', amount: 4, unit: '克' },
+          { name: '食用油', amount: 1.5, unit: '勺', note: '0.5 勺煸蒜豉，1 勺封腌料' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '浸泡去血水',
+        instruction: '排骨用清水浸泡 15 分钟，中途换水 2 次至排骨颜色发白，捞出彻底攥干水分。',
+        durationSeconds: 900,
+        tip: '泡出血水比焯水更能保持排骨嫩滑不柴。',
+      },
+      {
+        title: '爆香豉蒜汁',
+        instruction: '阳江豆豉用清水迅速冲洗沥干去浮咸后略微压碎；用 0.5 勺食用油小火煸香一半蒜末与豆豉，出香后放凉，与剩余生蒜末混合成双蒜豉汁。',
+        durationSeconds: 60,
+      },
+      {
+        title: '调味上浆',
+        instruction: '排骨中加入豉蒜汁、姜末、生抽、蚝油、料酒/米酒 1 勺、白胡椒粉 0.5 克与白糖抓匀，再分次拌入淀粉并淋入剩余 1 勺食用油锁水。',
+      },
+      {
+        title: '静置入味',
+        instruction: '盖好静置腌制 15 分钟，让咸鲜豉香充分渗透到骨边肉缝。',
+        durationSeconds: 900,
+      },
+      {
+        title: '平铺上汽蒸',
+        instruction: '把排骨平铺在浅盘中不要堆叠过厚，蒸锅水沸后大火上汽蒸 20 分钟至脱骨软嫩。',
+        durationSeconds: 1200,
+      },
+      {
+        title: '点缀出锅',
+        instruction: '出锅撒上小米辣圈与葱花，趁热端上桌享用。',
+      },
+    ],
+    chefTips: ['先加淀粉拌匀再淋食用油，油膜会把肉汁稳稳锁住。', '可以在盘底铺几块芋头或南瓜块，吸满排骨肉汁更下饭。'],
+    imagePrompt: 'Cantonese steamed pork ribs with fermented black beans and minced garlic (豉汁蒸排骨), tender glossy short ribs coated in dark savory black bean sauce with golden garlic bits and red chili slices, steaming inside a shallow celadon ceramic dish, bamboo steamer edge hinted subtly, aged wooden table, beige linen cloth, natural daylight, editorial food photography, no text',
+  },
+  {
+    id: 'gd-baiqie-ji',
+    name: '家常白切鸡',
+    pinyin: 'jia chang bai qie ji',
+    cuisineId: 'guangdong',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '经典粤味',
+    image: '/images/dishes/gd-baiqie-ji.webp',
+    summary: '皮黄肉嫩、骨髓微红，配一碟滚油激香的姜葱蓉蘸料（喜沙姜亦可同调），清鲜不腻的家常待客菜。',
+    prepTime: 10,
+    cookTime: 32,
+    servings: 4,
+    difficulty: '家常经典',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 4, sweet: 1, sour: 0 },
+    keyIngredients: ['chicken', 'ginger', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [{ name: '三黄鸡腿或半只嫩鸡', amount: 650, unit: '克' }],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '生姜', amount: 40, unit: '克', note: '一半拍松煮鸡，一半磨蓉' },
+          { name: '小葱', amount: 4, unit: '根', note: '葱结煮鸡，葱白切蓉' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '黄栀子', amount: 1, unit: '颗', note: '可选，拍碎增自然金黄皮色' },
+          { name: '花生油', amount: 3, unit: '勺', note: '做姜葱蘸料，留少许熟油抹鸡皮' },
+          { name: '盐', amount: 4, unit: '克' },
+          { name: '料酒', amount: 2, unit: '勺' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '备冰水与煮汤',
+        instruction: '深锅加清水、拍松姜块、葱结、料酒与 1 颗拍碎黄栀子烧沸，另备一大碗纯净水加冰块。',
+      },
+      {
+        title: '三提三放',
+        instruction: '拎起鸡肉浸入沸水 10 秒后提起控水，重复三次让内外受热均匀、鸡皮紧绷不易破。',
+        durationSeconds: 45,
+      },
+      {
+        title: '关火浸熟',
+        instruction: '关火盖锅盖焖 15–18 分钟（或保持 85–90℃ 虾眼水微烫不滚沸），至用筷子能轻松扎透鸡腿最厚处且无血水冒出。',
+        durationSeconds: 1080,
+        tip: '保持热水微烫不滚沸，大火滚煮会把鸡肉煮柴。',
+      },
+      {
+        title: '过冰激皮',
+        instruction: '立刻把鸡肉捞入冰水中浸泡 10 分钟彻底降温，鸡皮会变得脆爽弹牙。',
+        durationSeconds: 600,
+      },
+      {
+        title: '制作姜葱蓉',
+        instruction: '碗中放姜蓉、葱白蓉与盐，花生油烧至微烟后泼入碗中（留少许熟花生油抹鸡皮），搅拌均匀即成经典蘸碟。',
+      },
+      {
+        title: '斩件装盘',
+        instruction: '鸡肉擦干表面抹少许预留的熟花生油，斩成均匀小块码盘，搭配姜葱蓉上桌。',
+      },
+    ],
+    chefTips: ['没时间买整鸡时，用两只琵琶鸡腿替代更省事，浸煮时间缩短到 12 分钟即可。', '煮鸡的汤别倒，撇油后加几片冬瓜就是一碗清甜快手汤。'],
+    imagePrompt: 'Photorealistic editorial Chinese food photography, Cantonese white cut chicken (白切鸡), glossy pale golden poached bone-in chicken pieces neatly arranged on a pale celadon oval porcelain plate, translucent pale yellow chicken skin over juicy white meat with hint of pink at bone marrow, accompanied by a tiny ceramic dipping dish of fresh minced green scallion and ginger oil, aged elm wood table, raw beige linen napkin, soft diffused morning window side light, DSLR 50mm f/2.8, NO dumplings, NO bright neon green sauce, NO text',
+  },
+  {
+    id: 'gd-suanrong-sigua',
+    name: '蒜蓉蒸丝瓜粉丝',
+    pinyin: 'suan rong zheng si gua fen si',
+    cuisineId: 'guangdong',
+    category: 'dish',
+    mealRole: 'veg',
+    subTag: '清爽低脂',
+    image: '/images/dishes/gd-suanrong-sigua.webp',
+    summary: '清甜丝瓜与饱吸蒜汁的软滑粉丝同蒸，清淡解腻，盛夏晚餐最舒爽的一道素菜。',
+    prepTime: 10,
+    cookTime: 8,
+    servings: 2,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 3, sweet: 3, sour: 0 },
+    keyIngredients: ['luffa', 'vermicelli', 'garlic', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '丝瓜', amount: 2, unit: '根', note: '约 350 克，去棱刮皮' },
+          { name: '龙口粉丝', amount: 1, unit: '扎', note: '约 40 克，温水泡软' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '大蒜', amount: 8, unit: '瓣', note: '剁成蒜蓉' },
+          { name: '小葱', amount: 1, unit: '根', note: '切葱花' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '蒸鱼豉油', amount: 1.5, unit: '勺' },
+          { name: '蚝油', amount: 0.5, unit: '勺' },
+          { name: '盐', amount: 2, unit: '克', note: '少许泡淡盐水防氧化用，其余调蒜蓉' },
+          { name: '白糖', amount: 2, unit: '克' },
+          { name: '食用油', amount: 2, unit: '勺' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '粉丝泡软铺底',
+        instruction: '龙口粉丝用温水泡软后剪短两刀，沥干拌入半勺食用油防止粘连，平铺在深盘底部。',
+        durationSeconds: 300,
+      },
+      {
+        title: '丝瓜切段码盘',
+        instruction: '丝瓜刮去硬棱切成 3 厘米厚段，泡入加了少许盐的淡盐水防氧化变黑，随后整齐竖立码在粉丝上。',
+      },
+      {
+        title: '炒金银蒜蓉',
+        instruction: '油热后下入一半蒜蓉小火煸至微黄，关火倒入另一半生蒜蓉、0.5 勺蚝油、白糖与剩余少许盐拌匀。',
+        durationSeconds: 60,
+        tip: '生熟两半蒜蓉混合，蒸出来既有焦香又有鲜蒜气。',
+      },
+      {
+        title: '舀蒜蓉上蒸',
+        instruction: '把金银蒜蓉均匀舀在每块丝瓜切面上，蒸锅水沸后大火蒸 6 分钟至丝瓜变软出水。',
+        durationSeconds: 360,
+      },
+      {
+        title: '点缀淋豉油出锅',
+        instruction: '出锅后沿盘边粉丝处淋入 1.5 勺蒸鱼豉油，撒少许葱花，趁热拌匀吸满清汁的粉丝开吃。',
+      },
+    ],
+    chefTips: ['蒸丝瓜时间千万不要超过 7 分钟，否则颜色会发暗发黄。', '粉丝务必铺在最底层，吸满蒜香和丝瓜清汁比丝瓜还抢手。'],
+    imagePrompt: 'Photorealistic editorial Chinese food photography, Cantonese steamed luffa gourd with garlic and glass noodles (蒜蓉蒸丝瓜粉丝), pale jade-green peeled luffa squash segments with white seedy interiors arranged vertically over a nest of translucent glass vermicelli noodles soaking up light soy broth, generously topped with golden-white finely minced fried garlic, a few tiny green scallion bits, served in a pale shallow celadon porcelain bowl with subtle steam, aged elm wood table, raw beige linen napkin, morning window side light, DSLR 50mm f/2.8, NO lotus root, NO green cakes, NO corn kernels, NO text',
+  },
+  {
+    id: 'gd-qiezi-roumo-bao',
+    name: '家常茄子肉末煲',
+    pinyin: 'jia chang qie zi rou mo bao',
+    cuisineId: 'guangdong',
+    category: 'dish',
+    mealRole: 'meat',
+    subTag: '砂锅下饭',
+    image: '/images/dishes/gd-qiezi-roumo-bao.webp',
+    summary: '紫茄绵软吸满咸香肉汁，免过油炸少负担，端上桌还滋滋作响的家常煲仔菜。',
+    prepTime: 10,
+    cookTime: 15,
+    servings: 3,
+    difficulty: '新手快手',
+    flavorProfile: { umami: 5, spicy: 1, numbing: 0, savory: 4, sweet: 2, sour: 0 },
+    keyIngredients: ['eggplant', 'ground_pork', 'garlic', 'scallion'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '紫皮长茄子', amount: 2, unit: '根', note: '约 350 克，切条' },
+          { name: '猪肉末', amount: 120, unit: '克', note: '三肥七瘦更香' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '大蒜', amount: 5, unit: '瓣', note: '切末' },
+          { name: '生姜', amount: 8, unit: '克', note: '切末' },
+          { name: '香葱', amount: 2, unit: '根', note: '切段' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '生抽', amount: 1.5, unit: '勺' },
+          { name: '蚝油', amount: 1, unit: '勺' },
+          { name: '老抽', amount: 0.5, unit: '勺' },
+          { name: '料酒', amount: 1, unit: '勺' },
+          { name: '白糖', amount: 4, unit: '克' },
+          { name: '盐', amount: 2, unit: '克', note: '仅杀水用，需冲洗净' },
+          { name: '水淀粉', amount: 2, unit: '勺' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '盐腌茄条少吸油',
+        instruction: '茄子切粗条，撒 2 克盐抓匀静置 8 分钟杀出水分，随后用清水冲净盐分后挤干备用。',
+        durationSeconds: 480,
+        tip: '提前杀水挤干，省掉炸茄子的步骤也同样软糯不费油。',
+      },
+      {
+        title: '调好煲仔酱汁',
+        instruction: '碗中加生抽 1.5 勺、蚝油 1 勺、老抽半勺、白糖与少许清水搅匀（水淀粉单放，留待炒锅勾芡用）。',
+      },
+      {
+        title: '干煸茄条',
+        instruction: '炒锅少量油润锅，下入茄条中火煸炒至表面微焦变软，盛出备用。',
+        durationSeconds: 240,
+      },
+      {
+        title: '炒香肉末',
+        instruction: '补一点油爆香蒜姜末，下入猪肉末划散炒至变色出油，倒入 1 勺料酒去腥。',
+        durationSeconds: 120,
+      },
+      {
+        title: '炒锅勾芡转砂锅',
+        instruction: '茄条倒回炒锅与肉末合炒，倒入酱汁煮沸约 2 分钟至入味，分次淋入水淀粉不断翻拌勾至浓稠亮油，再转入提前预热至滋滋作响的砂锅中。',
+        durationSeconds: 180,
+        tip: '生淀粉切忌直接倒入砂锅盖盖焖煮，在炒锅中搅匀勾芡再转煲才不会糊底。',
+      },
+      {
+        title: '撒葱上桌',
+        instruction: '开盖撒入香葱段翻匀，连砂锅端上桌趁热拌饭享用。',
+      },
+    ],
+    chefTips: ['家里没有砂锅时直接用深炒锅焖收汁，味道一样浓郁下饭。'],
+    imagePrompt: 'Photorealistic editorial Chinese food photography, Cantonese clay pot braised minced pork and eggplant (家常茄子肉末煲), soft tender bite-sized chopped purple-skinned eggplant chunks (NOT whole uncut eggplants) thoroughly braised with savory browned minced pork granules in glossy rich dark amber gravy, topped with fresh chopped emerald green scallions, gently steaming inside a rustic dark brown Chinese stoneware clay pot with lid rested beside it, aged elm wood table, beige linen cloth, morning window side light, DSLR 50mm f/2.8, NO whole unchopped eggplant sticks, NO text',
+  },
+  {
+    id: 'gd-yumi-paigu-tang',
+    name: '玉米胡萝卜排骨汤',
+    pinyin: 'yu mi hu luo bo pai gu tang',
+    cuisineId: 'guangdong',
+    category: 'soup',
+    mealRole: 'soup',
+    subTag: '老火清汤',
+    image: '/images/dishes/gd-yumi-paigu-tang.webp',
+    summary: '甜玉米、胡萝卜与排骨慢炖出澄澈金黄的甘甜汤底，零技巧却最慰藉人心的一碗家常汤。',
+    prepTime: 10,
+    cookTime: 55,
+    servings: 3,
+    difficulty: '慢炖好味',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 3, sweet: 4, sour: 0 },
+    keyIngredients: ['pork_ribs', 'corn', 'carrot', 'ginger', 'red_date'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '猪肋排', amount: 450, unit: '克', note: '剁段' },
+          { name: '甜玉米', amount: 1, unit: '根', note: '切厚段' },
+          { name: '胡萝卜', amount: 1, unit: '根', note: '切滚刀块' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '生姜', amount: 4, unit: '片', note: '2 片焯水、2 片煲汤' },
+          { name: '红枣', amount: 4, unit: '颗', note: '去核' },
+          { name: '小葱', amount: 1, unit: '根', note: '切葱花' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '料酒', amount: 1, unit: '勺', note: '焯水用' },
+          { name: '盐', amount: 4, unit: '克', note: '出锅前放' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '排骨冷水焯水',
+        instruction: '排骨冷水下锅，放 2 片姜与料酒大火煮沸，撇净浮沫后捞出用温水冲洗干净。',
+        durationSeconds: 300,
+        tip: '一定要用温水冲排骨，遇冷水肉质会紧缩难炖烂。',
+      },
+      {
+        title: '切好玉米胡萝卜',
+        instruction: '甜玉米切 3 厘米段，胡萝卜削皮切大滚刀块，红枣去核洗净。',
+      },
+      {
+        title: '合料大火烧开',
+        instruction: '砂锅中放入排骨、玉米、剩余 2 片姜、红枣，一次性加足开水（约 1.8 升），大火烧沸。',
+        durationSeconds: 300,
+      },
+      {
+        title: '小火慢炖',
+        instruction: '转最小火盖盖慢炖 35 分钟，汤色逐渐清润甘香。',
+        durationSeconds: 2100,
+      },
+      {
+        title: '下胡萝卜再炖',
+        instruction: '加入胡萝卜块继续小火炖 15 分钟至胡萝卜软糯、排骨脱骨。',
+        durationSeconds: 900,
+      },
+      {
+        title: '加盐调味出锅',
+        instruction: '关火前加盐 4 克搅匀，撒一点点葱花即可盛碗趁热饮用。',
+      },
+    ],
+    chefTips: ['盐一定要最后放，早放盐排骨肉质不容易炖软。', '想要更清甜，可以丢两颗干贝或一小段白萝卜一起煲。'],
+    imagePrompt: 'Photorealistic editorial Chinese food photography, Cantonese clear sweet corn, carrot, and pork rib soup (玉米胡萝卜排骨汤), translucent golden broth in a celadon ceramic soup bowl containing thick bone-in pork short rib segments, thick cross-cut sweet yellow corn cob rounds clearly showing individual plump kernels on the white cob (NOT pineapple slices!), bright orange carrot chunks and 3 glossy red jujube dates, wooden soup spoon resting inside, gentle wisps of steam, aged elm wood table, beige linen napkin, natural morning window light, DSLR 50mm f/2.8, NO pineapple, NO text',
+  },
+  {
+    id: 'gd-donggua-laoya-tang',
+    name: '冬瓜薏米老鸭汤',
+    pinyin: 'dong gua yi mi lao ya tang',
+    cuisineId: 'guangdong',
+    category: 'soup',
+    mealRole: 'soup',
+    subTag: '消暑靓汤',
+    image: '/images/dishes/gd-donggua-laoya-tang.webp',
+    summary: '带皮冬瓜配清香薏米与老鸭慢熬，汤清不油、润燥消暑，三伏天喝一碗浑身通透。',
+    prepTime: 30,
+    cookTime: 65,
+    servings: 4,
+    difficulty: '慢炖好味',
+    flavorProfile: { umami: 5, spicy: 0, numbing: 0, savory: 3, sweet: 2, sour: 0 },
+    keyIngredients: ['duck', 'winter_melon', 'red_date', 'ginger'],
+    ingredients: [
+      {
+        group: '主料',
+        items: [
+          { name: '老鸭块', amount: 500, unit: '克', note: '剔除多余肥油' },
+          { name: '带皮冬瓜', amount: 400, unit: '克', note: '刷净外皮切大块' },
+        ],
+      },
+      {
+        group: '辅料',
+        items: [
+          { name: '薏米', amount: 30, unit: '克', note: '提前浸泡 30 分钟' },
+          { name: '生姜', amount: 5, unit: '片' },
+          { name: '红枣', amount: 3, unit: '颗', note: '去核' },
+        ],
+      },
+      {
+        group: '调料',
+        items: [
+          { name: '料酒', amount: 2, unit: '勺' },
+          { name: '盐', amount: 5, unit: '克' },
+          { name: '白胡椒粉', amount: 1, unit: '克' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: '薏米泡发与鸭肉焯水',
+        instruction: '薏米洗净提前泡软；鸭块冷水下锅加 2 片姜与料酒煮沸，彻底撇去血沫捞出温水洗净。',
+        durationSeconds: 360,
+      },
+      {
+        title: '炒锅干煸逼油',
+        instruction: '普通炒锅微热下鸭块和剩余姜片，中小火干煸 3 分钟逼出鸭油，盛掉多余油脂后将鸭块和姜片转入砂锅。',
+        durationSeconds: 180,
+        tip: '切勿空砂锅干煸以防开裂；炒锅逼油既能去鸭腥，又能让汤清亮不腻口。',
+      },
+      {
+        title: '下薏米慢熬',
+        instruction: '砂锅中倒入约 1.8 升开水、泡好的薏米和红枣，大火煮沸后转小火加盖煲 45 分钟。',
+        durationSeconds: 2700,
+      },
+      {
+        title: '下带皮冬瓜',
+        instruction: '冬瓜刷净表皮切大块连皮入锅，再慢炖 15 分钟至冬瓜呈现半透明状态。',
+        durationSeconds: 900,
+      },
+      {
+        title: '调味出锅',
+        instruction: '撇净表面浮油，加盐与少许白胡椒粉拌匀，温热盛碗即可享用。',
+      },
+    ],
+    chefTips: ['冬瓜皮是清暑的关键，用盐粒刷洗干净连皮煲汤更清香。', '追求地道广式消暑风味，更推荐用陈皮 1 小片替代红枣，去腥增香更清爽；薏米也可换成莲子。'],
+    imagePrompt: 'Photorealistic editorial Chinese food photography, Cantonese winter melon, pearl barley, and duck clear soup (冬瓜薏米老鸭汤), clear pale golden broth inside a rustic pale celadon clay soup pot containing clearly visible bone-in tender stewed duck meat pieces, large translucent white-fleshed winter melon wedges with dark green rind, and scattered plump white-beige Job tears pearl barley grains (NOT tapioca pearls, NOT ice cubes!), gentle steam, aged elm wood table, beige linen cloth, morning window side light, DSLR 50mm f/2.8, NO sago tapioca, NO ice cubes, NO missing duck meat, NO text',
+  },
+];

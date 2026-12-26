@@ -1,0 +1,745 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* Song Porcelain & Xuan Paper Color System */
+  --color-xuan: #F6F1E7;
+  --color-xuan-warm: #EFE7D8;
+  --color-silk: #FBF8F1;
+  --color-silk-deep: #E8DFCE;
+
+  --color-ink: #1F1D1A;
+  --color-ink-secondary: #585249;
+  --color-ink-muted: #685F53;
+
+  --color-celadon: #587874;
+  --color-celadon-soft: #E5ECEA;
+  --color-celadon-deep: #3C5652;
+
+  --color-cinnabar: #B33A2B;
+  --color-cinnabar-soft: #F7E8E5;
+  --color-cinnabar-deep: #8C2A1E;
+
+  --color-amber-broth: #A6762F;
+  --color-amber-soft: #F5ECDC;
+
+  --color-lacquer: #181715;
+  --color-lacquer-surface: #23211E;
+  --color-lacquer-ink: #F6F1E7;
+  --color-lacquer-border: rgba(246, 241, 231, 0.14);
+
+  /* Editorial Chinese Typography */
+  --font-serif-cn: "Noto Serif SC", "Songti SC", "STSong", "PMingLiU", Georgia, serif;
+  --font-sans-cn: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-num: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+
+  /* Elevated Legibility Type Scale (crisp on phones, laptops, and 4K displays) */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.96875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+}
+
+:root {
+  color-scheme: light;
+  --ink-line: rgba(31, 29, 26, 0.10);
+  --ink-line-strong: rgba(31, 29, 26, 0.22);
+  --paper-shadow: 0 18px 42px -18px rgba(31, 29, 26, 0.14);
+  --paper-shadow-lg: 0 28px 64px -22px rgba(31, 29, 26, 0.22);
+  --ease-ink: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-seal: cubic-bezier(0.22, 1, 0.36, 1);
+  --card-hover-bg: #FDFBF6;
+  --herb-hero-bg: #F2E9DB;
+  --herb-active-bg: #FBF2E4;
+  --herb-accent: #7A512B;
+  --herb-accent-text: #6B4420;
+  --pastry-accent: #94642C;
+  --band-warm: rgba(235, 226, 209, 0.42);
+}
+
+/* Four-volume ambient Xuan-paper tinting (subtle living light shift) */
+html[data-volume="home"] {
+  --color-xuan: #F6F1E7;
+}
+html[data-volume="pastry"] {
+  --color-xuan: #F7EFE2;
+}
+html[data-volume="fitness"] {
+  --color-xuan: #F1F4F0;
+}
+html[data-volume="herbs"] {
+  --color-xuan: #F3ECE0;
+}
+
+/* Lacquer Night-Reading Mode (漆器玄墨夜览) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-xuan: #181614;
+  --color-xuan-warm: #221F1C;
+  --color-silk: #201D1A;
+  --color-silk-deep: #2C2824;
+
+  --color-ink: #EDE6DA;
+  --color-ink-secondary: #C6BDB0;
+  --color-ink-muted: #B8AE9F;
+
+  --color-celadon: #6A908B;
+  --color-celadon-soft: rgba(106, 144, 139, 0.18);
+  --color-celadon-deep: #A2C7C2;
+
+  --color-cinnabar: #C84D3D;
+  --color-cinnabar-soft: rgba(200, 77, 61, 0.18);
+  --color-cinnabar-deep: #F08A7A;
+
+  --color-amber-broth: #C8974E;
+  --color-amber-soft: rgba(200, 151, 78, 0.16);
+
+  --ink-line: rgba(237, 230, 218, 0.11);
+  --ink-line-strong: rgba(237, 230, 218, 0.24);
+  --card-hover-bg: #272320;
+  --herb-hero-bg: #211D18;
+  --herb-active-bg: #2E261E;
+  --herb-accent: #B37E4C;
+  --herb-accent-text: #E2BE96;
+  --pastry-accent: #BE8B4E;
+  --band-warm: rgba(34, 31, 28, 0.45);
+}
+
+html[data-theme="dark"][data-volume="home"] { --color-xuan: #181614; }
+html[data-theme="dark"][data-volume="pastry"] { --color-xuan: #1A1713; }
+html[data-theme="dark"][data-volume="fitness"] { --color-xuan: #151917; }
+html[data-theme="dark"][data-volume="herbs"] { --color-xuan: #191613; }
+
+html {
+  box-sizing: border-box;
+  scrollbar-gutter: stable;
+  padding-right: var(--scrollbar-comp, 0px);
+  background-color: var(--color-xuan);
+  color: var(--color-ink);
+  font-family: var(--font-sans-cn);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================================
+   Pure-Vector Song Dynasty Paper & Celadon Ice-Crackle Texture (Pattern A)
+   Zero SVG filters / feTurbulence -> zero GPU/scroll penalty at 4K.
+   ============================================================================ */
+:root {
+  --tex-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%235B4B36' stroke-width='0.65' stroke-linecap='round' opacity='0.042'%3E%3Cpath d='M8 22c14-3 22 4 31 1'/%3E%3Cpath d='M78 14c-4 13 3 21-1 30'/%3E%3Cpath d='M145 28c16 2 23-5 35-2'/%3E%3Cpath d='M202 52c-6 12-1 22-5 31'/%3E%3Cpath d='M32 82c12 4 21-3 29 3'/%3E%3Cpath d='M110 74c5 14-3 22 2 32'/%3E%3Cpath d='M168 106c14-4 22 4 33 0'/%3E%3Cpath d='M18 142c11-4 19 4 28 1'/%3E%3Cpath d='M86 138c-3 15 4 24 0 33'/%3E%3Cpath d='M138 164c15 3 24-4 34 0'/%3E%3Cpath d='M54 196c14-2 22 5 33 1'/%3E%3Cpath d='M190 182c-5 12 2 20-2 29'/%3E%3C/g%3E%3Cg fill='%236B5840' opacity='0.03'%3E%3Ccircle cx='46' cy='48' r='0.9'/%3E%3Ccircle cx='126' cy='34' r='0.75'/%3E%3Ccircle cx='192' cy='128' r='0.85'/%3E%3Ccircle cx='66' cy='168' r='0.8'/%3E%3Ccircle cx='158' cy='202' r='0.7'/%3E%3Ccircle cx='24' cy='188' r='0.75'/%3E%3Ccircle cx='116' cy='116' r='0.65'/%3E%3C/g%3E%3C/svg%3E");
+  --tex-crackle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg stroke='%234A5E5B' stroke-width='0.8' opacity='0.046'%3E%3Cpath d='M0 64L42 52L76 0M76 240L92 186L56 148L0 172M240 172L198 158L178 198L210 240M210 0L188 38L240 64'/%3E%3Cpath d='M42 52L88 86L134 62L188 38'/%3E%3Cpath d='M88 86L72 134L56 148'/%3E%3Cpath d='M134 62L152 118L198 158'/%3E%3Cpath d='M72 134L124 146L152 118'/%3E%3Cpath d='M124 146L138 196L92 186'/%3E%3Cpath d='M138 196L178 198'/%3E%3Cpath d='M0 116L44 110L72 134M240 116L208 112L152 118'/%3E%3Cpath d='M148 0L134 62M148 240L138 196'/%3E%3C/g%3E%3Cg stroke='%23A67C46' stroke-width='0.55' opacity='0.034'%3E%3Cpath d='M42 52L26 98L44 110'/%3E%3Cpath d='M88 86L114 34L148 0M148 240L128 218L92 186'/%3E%3Cpath d='M152 118L164 78L188 38'/%3E%3Cpath d='M124 146L110 172L92 186'/%3E%3Cpath d='M198 158L216 132L208 112'/%3E%3Cpath d='M56 148L36 204L76 240M76 0L92 18L114 34'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --tex-accent: var(--tex-crackle);
+}
+
+html[data-theme="dark"] {
+  --tex-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23EFE7D8' stroke-width='0.65' stroke-linecap='round' opacity='0.035'%3E%3Cpath d='M8 22c14-3 22 4 31 1'/%3E%3Cpath d='M78 14c-4 13 3 21-1 30'/%3E%3Cpath d='M145 28c16 2 23-5 35-2'/%3E%3Cpath d='M202 52c-6 12-1 22-5 31'/%3E%3Cpath d='M32 82c12 4 21-3 29 3'/%3E%3Cpath d='M110 74c5 14-3 22 2 32'/%3E%3Cpath d='M168 106c14-4 22 4 33 0'/%3E%3Cpath d='M18 142c11-4 19 4 28 1'/%3E%3Cpath d='M86 138c-3 15 4 24 0 33'/%3E%3Cpath d='M138 164c15 3 24-4 34 0'/%3E%3Cpath d='M54 196c14-2 22 5 33 1'/%3E%3Cpath d='M190 182c-5 12 2 20-2 29'/%3E%3C/g%3E%3Cg fill='%23E5D8C1' opacity='0.025'%3E%3Ccircle cx='46' cy='48' r='0.9'/%3E%3Ccircle cx='126' cy='34' r='0.75'/%3E%3Ccircle cx='192' cy='128' r='0.85'/%3E%3Ccircle cx='66' cy='168' r='0.8'/%3E%3Ccircle cx='158' cy='202' r='0.7'/%3E%3Ccircle cx='24' cy='188' r='0.75'/%3E%3C/g%3E%3C/svg%3E");
+  --tex-crackle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg stroke='%23C9D4D0' stroke-width='0.8' opacity='0.045'%3E%3Cpath d='M0 64L42 52L76 0M76 240L92 186L56 148L0 172M240 172L198 158L178 198L210 240M210 0L188 38L240 64'/%3E%3Cpath d='M42 52L88 86L134 62L188 38'/%3E%3Cpath d='M88 86L72 134L56 148'/%3E%3Cpath d='M134 62L152 118L198 158'/%3E%3Cpath d='M72 134L124 146L152 118'/%3E%3Cpath d='M124 146L138 196L92 186'/%3E%3Cpath d='M138 196L178 198'/%3E%3Cpath d='M0 116L44 110L72 134M240 116L208 112L152 118'/%3E%3Cpath d='M148 0L134 62M148 240L138 196'/%3E%3C/g%3E%3Cg stroke='%23D6A86B' stroke-width='0.55' opacity='0.032'%3E%3Cpath d='M42 52L26 98L44 110'/%3E%3Cpath d='M88 86L114 34L148 0M148 240L128 218L92 186'/%3E%3Cpath d='M152 118L164 78L188 38'/%3E%3Cpath d='M124 146L110 172L92 186'/%3E%3Cpath d='M198 158L216 132L208 112'/%3E%3Cpath d='M56 148L36 204L76 240M76 0L92 18L114 34'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-xuan);
+  background-image:
+    radial-gradient(ellipse 95% 60% at 18% 0%, rgba(255, 252, 245, 0.85) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 55% at 88% 10%, rgba(88, 120, 116, 0.065) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(182, 132, 56, 0.04) 0%, transparent 62%),
+    var(--tex-paper),
+    var(--tex-accent);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+  background-size: auto, auto, auto, 220px 220px, auto;
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* Fluid widescreen exhibition canvas — fills 4K/ultrawide cleanly while preserving reading measure */
+.page-canvas {
+  width: 100%;
+  max-width: 2120px;
+  margin-inline: auto;
+}
+
+/* Full-bleed subtle warm Xuan band with feathered top/bottom transitions */
+.band-xuan-warm {
+  background-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--band-warm) 9%,
+    var(--band-warm) 91%,
+    transparent 100%
+  );
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 90% 60% at 18% 0%, rgba(200, 151, 78, 0.06) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 50% at 88% 12%, rgba(106, 144, 139, 0.07) 0%, transparent 58%),
+    var(--tex-paper),
+    var(--tex-accent);
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  background-size: auto, auto, 220px 220px, auto;
+}
+
+::selection {
+  background-color: rgba(179, 58, 43, 0.18);
+  color: var(--color-ink);
+}
+
+@layer base {
+  button,
+  [role="button"],
+  a,
+  select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-cinnabar);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Chinese vertical colophon typography */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.22em;
+}
+
+.font-serif-cn {
+  font-family: var(--font-serif-cn);
+}
+
+.font-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic carved cinnabar seal stamp */
+.seal-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-cinnabar);
+  color: #F6F1E7;
+  font-family: var(--font-serif-cn);
+  font-weight: 700;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(246, 241, 231, 0.44);
+}
+
+.seal-stamp-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-cinnabar);
+  border: 1px solid var(--color-cinnabar);
+  font-family: var(--font-serif-cn);
+  font-weight: 700;
+  border-radius: 2px;
+  background: var(--color-cinnabar-soft);
+}
+
+/* Subtle horizontal ink rule */
+.ink-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ink-line-strong) 14%,
+    var(--ink-line-strong) 86%,
+    transparent 100%
+  );
+}
+
+/* Scrollbar hiding for horizontal compass strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Refined themed scrollbar for modals and drawers */
+.ink-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 29, 26, 0.2) transparent;
+}
+.ink-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ink-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ink-scroll::-webkit-scrollbar-thumb {
+  background: rgba(31, 29, 26, 0.18);
+  border-radius: 999px;
+}
+.ink-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 29, 26, 0.3);
+}
+
+/* Mobile & desktop inner modal scroll physics */
+.sheet-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* Inner-only card hover (outer container remains stationary to prevent edge flicker) */
+.recipe-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 280px 340px;
+}
+.recipe-card .recipe-card-img {
+  transition: transform 0.65s var(--ease-ink);
+}
+@media (hover: hover) {
+  .recipe-card:hover .recipe-card-img {
+    transform: scale(1.035);
+  }
+}
+.recipe-card .recipe-card-surface {
+  transition: border-color 0.35s var(--ease-ink), background-color 0.35s var(--ease-ink);
+}
+@media (hover: hover) {
+  .recipe-card:hover .recipe-card-surface {
+    border-color: var(--ink-line-strong);
+    background-color: var(--card-hover-bg);
+  }
+}
+
+/* Dark-mode safe overrides for warm/amber utility buttons & contrast */
+html[data-theme="dark"] .border-ink\/10,
+html[data-theme="dark"] .border-ink\/12,
+html[data-theme="dark"] .border-ink\/14,
+html[data-theme="dark"] .border-ink\/15,
+html[data-theme="dark"] .border-ink\/18,
+html[data-theme="dark"] .border-ink\/20,
+html[data-theme="dark"] .border-ink\/25 {
+  border-color: var(--ink-line-strong);
+}
+html[data-theme="dark"] .divide-ink\/8 > :not(:first-child) {
+  border-color: var(--ink-line);
+}
+html[data-theme="dark"] .bg-cinnabar,
+html[data-theme="dark"] .bg-celadon {
+  color: #F6F1E7;
+}
+html[data-theme="dark"] .bg-ink {
+  color: #181614;
+}
+/* Ensure labels resting over cinnabar / celadon / dark photo scrims stay crisp cream */
+html[data-theme="dark"] .btn-craft-seal,
+html[data-theme="dark"] .btn-craft-celadon,
+html[data-theme="dark"] .seal-stamp {
+  color: #F6F1E7;
+}
+html[data-theme="dark"] .bg-cinnabar.text-xuan,
+html[data-theme="dark"] .bg-celadon.text-xuan,
+html[data-theme="dark"] .bg-cinnabar\/92.text-xuan,
+html[data-theme="dark"] .bg-celadon\/92.text-xuan,
+html[data-theme="dark"] .bg-\[\#7A512B\].text-xuan,
+html[data-theme="dark"] .bg-\[\#7A512B\]\/90.text-xuan,
+html[data-theme="dark"] .bg-\[\#94642C\]\/92.text-xuan {
+  color: #F6F1E7;
+}
+
+/* Focus rings themed from cinnabar palette */
+:focus-visible {
+  outline: 2px solid var(--color-cinnabar);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Culinary Craft Buttons & Tactile Micro-Interactions
+   Inspired by Kinto / Ippodo Tea woodblock slips, NYT Cooking liquid-ink
+   checklists, Kinfolk calm image cues, and Awwwards magnetic CTAs.
+   ============================================================================ */
+
+.btn-craft {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    color 0.34s var(--ease-seal),
+    border-color 0.34s var(--ease-seal),
+    background-color 0.34s var(--ease-seal),
+    box-shadow 0.28s var(--ease-ink),
+    transform 0.12s var(--ease-ink);
+}
+
+.btn-craft:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .btn-craft:hover {
+    box-shadow: 0 4px 12px -4px rgba(31, 29, 26, 0.18), 0 1px 2px rgba(31, 29, 26, 0.08);
+  }
+  html[data-theme="dark"] .btn-craft:hover {
+    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(237, 230, 218, 0.12);
+  }
+}
+
+/* Song carved woodblock inner hairline border */
+.btn-seal-frame {
+  box-shadow: inset 0 0 0 1px rgba(246, 241, 231, 0.36);
+}
+
+/* Directional ink-wipe sweep (::before stays below z-10 content) */
+.btn-craft-wipe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--wipe-color, var(--color-ink));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.42s var(--ease-seal);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn-craft-wipe:hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+.btn-craft-wipe:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.btn-craft-seal {
+  background-color: var(--color-cinnabar);
+  color: #F6F1E7;
+  border: 1px solid rgba(140, 42, 30, 0.55);
+  box-shadow: 0 1px 2px rgba(31, 29, 26, 0.08), inset 0 0 0 1px rgba(246, 241, 231, 0.34);
+  --wipe-color: #8C2A1E;
+}
+
+.btn-craft-ink {
+  background-color: var(--color-silk);
+  color: var(--color-ink);
+  border: 1px solid var(--ink-line-strong);
+  box-shadow: 0 1px 2px rgba(31, 29, 26, 0.05);
+  --wipe-color: var(--color-ink);
+}
+@media (hover: hover) {
+  .btn-craft-ink:hover {
+    color: var(--color-xuan);
+    border-color: var(--color-ink);
+  }
+}
+.btn-craft-ink:focus-visible {
+  color: var(--color-xuan);
+  border-color: var(--color-ink);
+}
+
+.btn-craft-celadon {
+  background-color: var(--color-celadon);
+  color: #F6F1E7;
+  border: 1px solid rgba(60, 86, 82, 0.55);
+  box-shadow: 0 1px 2px rgba(31, 29, 26, 0.08), inset 0 0 0 1px rgba(246, 241, 231, 0.32);
+  --wipe-color: var(--color-celadon-deep);
+}
+html[data-theme="dark"] .btn-craft-celadon {
+  --wipe-color: #486B66;
+}
+
+.btn-craft-slip {
+  background-color: var(--color-silk);
+  color: var(--color-ink-secondary);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+}
+@media (hover: hover) {
+  .btn-craft-slip:hover {
+    border-color: var(--ink-line-strong);
+    background-color: var(--color-xuan-warm);
+    color: var(--color-ink);
+  }
+}
+
+/* Quiet editorial ink-underline link */
+.link-craft {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 2px;
+  color: var(--color-ink-secondary);
+  transition: color 0.28s var(--ease-ink);
+}
+.link-craft::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.35;
+  transform-origin: left center;
+  transition: opacity 0.28s var(--ease-ink), transform 0.32s var(--ease-seal);
+}
+@media (hover: hover) {
+  .link-craft:hover {
+    color: var(--color-cinnabar);
+  }
+  .link-craft:hover::after {
+    opacity: 0.9;
+  }
+}
+
+/* Trailing arrow / icon micro-glide */
+.btn-arrow-glide {
+  transition: transform 0.32s var(--ease-seal);
+}
+@media (hover: hover) {
+  .btn-craft:hover .btn-arrow-glide-x {
+    transform: translateX(3px);
+  }
+  .btn-craft:hover .btn-arrow-glide-y {
+    transform: translateY(2px);
+  }
+  .btn-craft:hover .btn-shaker-tilt {
+    transform: rotate(-10deg) translateY(-1px);
+  }
+}
+
+/* Liquid-ink horizontal strikethrough for prep & shopping checklists */
+.ink-strike {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  transition: color 0.32s var(--ease-ink), opacity 0.32s var(--ease-ink);
+}
+.ink-strike::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 52%;
+  height: 1.5px;
+  background-color: rgba(88, 120, 116, 0.85);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-ink);
+  pointer-events: none;
+}
+.ink-strike-done {
+  color: var(--color-ink-muted);
+  opacity: 0.78;
+}
+.ink-strike-done::after {
+  transform: scaleX(1);
+}
+
+/* Subtle cinnabar seal ripple when bookmarking a recipe */
+@keyframes seal-ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(179, 58, 43, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(179, 58, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(179, 58, 43, 0);
+  }
+}
+.seal-ripple-active {
+  animation: seal-ripple 0.55s var(--ease-seal) 1;
+}
+
+/* Tactile cinnabar seal stamp press-pop */
+@keyframes seal-press-pop {
+  0% { transform: scale(1); }
+  32% { transform: scale(0.86); }
+  68% { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+.seal-press-pop {
+  animation: seal-press-pop 0.28s var(--ease-seal) 1;
+}
+
+/* Soft focus-to-clear reveal for dish & herb photography */
+.dish-img-loading {
+  opacity: 0;
+}
+.dish-img-loaded {
+  opacity: 1;
+  transition: opacity 0.32s var(--ease-ink);
+}
+
+/* Skip layout/paint work for offscreen recipe & herb cards during scrolling and volume switches */
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+/* Mobile bottom-sheet grab handle */
+.sheet-grab-bar {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: rgba(31, 29, 26, 0.2);
+  transition: width 0.2s var(--ease-ink), background-color 0.2s var(--ease-ink);
+}
+.sheet-grab-bar:hover,
+.sheet-grab-bar:active {
+  width: 44px;
+  background-color: rgba(179, 58, 43, 0.45);
+}
+html[data-theme="dark"] .sheet-grab-bar {
+  background-color: rgba(237, 230, 218, 0.26);
+}
+html[data-theme="dark"] .sheet-grab-bar:hover,
+html[data-theme="dark"] .sheet-grab-bar:active {
+  background-color: rgba(212, 92, 74, 0.65);
+}
+
+/* Subtle right-edge fade hint on mobile horizontal scroll bars */
+.mobile-fade-r {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
+}
+@media (min-width: 1024px) {
+  .mobile-fade-r {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Bronze chime expanding ripple ring in CookingMode */
+@keyframes bronze-ripple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+.bronze-ripple-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(179, 58, 43, 0.72);
+  pointer-events: none;
+  animation: bronze-ripple 1.8s var(--ease-ink) infinite;
+}
+.bronze-ripple-ring-delay {
+  animation-delay: 0.65s;
+}
+
+/* Sweeping cinnabar hairline beneath recipe card title on hover */
+.card-ink-rule {
+  display: block;
+  height: 1px;
+  margin-top: 2px;
+  background: linear-gradient(90deg, var(--color-cinnabar) 0%, rgba(179, 58, 43, 0.18) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s var(--ease-seal);
+}
+@media (hover: hover) {
+  .recipe-card:hover .card-ink-rule,
+  .recipe-card:focus-within .card-ink-rule {
+    transform: scaleX(1);
+  }
+}
+
+/* Quiet Kinfolk-style bottom-left editorial cue on recipe card hover */
+.card-editorial-cue {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.28s var(--ease-ink), transform 0.32s var(--ease-ink);
+}
+@media (hover: hover) {
+  .recipe-card:hover .card-editorial-cue,
+  .recipe-card:focus-within .card-editorial-cue {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+  .recipe-card:hover .recipe-card-img,
+  .btn-craft:active,
+  .btn-craft:hover .btn-arrow-glide-x,
+  .btn-craft:hover .btn-arrow-glide-y,
+  .btn-craft:hover .btn-shaker-tilt,
+  .card-editorial-cue,
+  .card-ink-rule {
+    transform: none;
+  }
+  .btn-craft-wipe::before {
+    transition: none;
+  }
+  .seal-ripple-active,
+  .seal-press-pop,
+  .bronze-ripple-ring {
+    animation: none;
+  }
+  .dish-img-loading {
+    opacity: 1;
+  }
+}
+
+.mobile-menu {padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.mobile-menu button{display:flex;align-items:center;gap:12px;min-height:50px;min-width:48px}
+.mobile-menu button:not(.float-right){width:100%;border-bottom:1px solid #98876655}
+html.large-type{font-size:20px}
+.large-type :is(main,[role=dialog]) :is(p,li,small,label,input,select){font-size:1rem;line-height:1.7}
+.large-type .wy button{font-size:1rem}
+.large-type .wy-days button{font-size:16px}
+.large-type [role=dialog] p.text-lg{font-size:24px}
+@media(max-width:700px){input[type=search],input[type=text],textarea{font-size:16px}}
+
